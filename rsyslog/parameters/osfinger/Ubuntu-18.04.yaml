@@ -12,5 +12,4 @@
 # values: {}
 ---
 values:
-  config: /etc/rsyslog.d/custom-ubuntu-18.04.conf
 ...
