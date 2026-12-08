@@ -14,5 +14,4 @@
 values:
   pkg:
     name: rsyslog-centos-6
-  config: /etc/rsyslog.d/custom-centos-6.conf
 ...

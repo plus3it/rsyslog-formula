@@ -5,12 +5,17 @@
 {%- set tplroot = tpldir.split('/')[0] %}
 {%- set sls_service_clean = tplroot ~ '.service.clean' %}
 {%- from tplroot ~ "/map.jinja" import mapdata as rsyslog with context %}
+{%- set loghost_dict = rsyslog.get('remote_hosts', {}) %}
 
 include:
   - {{ sls_service_clean }}
 
-rsyslog-config-clean-file-absent:
+{#- Remove the files that `config/file.sls` writes, one per remote host #}
+{%- for loghost in loghost_dict %}
+
+rsyslog-config-clean-{{ loghost }}-absent:
   file.absent:
-    - name: {{ rsyslog.config }}
+    - name: '{{ rsyslog.config_dir }}/{{ loghost }}.conf'
     - require:
       - sls: {{ sls_service_clean }}
+{%- endfor %}

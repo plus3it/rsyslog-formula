@@ -14,5 +14,4 @@
 values:
   pkg:
     name: rsyslog-debian
-  config: /etc/rsyslog.d/custom.conf
 ...

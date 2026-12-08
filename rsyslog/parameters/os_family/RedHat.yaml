@@ -14,5 +14,4 @@
 values:
   pkg:
     name: rsyslog
-  config: /etc/rsyslog.conf
 ...

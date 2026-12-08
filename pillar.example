@@ -2,6 +2,11 @@ rsyslog:
 
   lookup:
 
+    # Optional. Directory for the per-host forwarding files. The default is
+    # /etc/rsyslog.d. It must already exist and be a directory that the main
+    # rsyslog configuration includes.
+    # config_dir: /etc/rsyslog.d
+
     #############################################################
     #
     # Parameters REQUIRED for configuring log-duplication to a
@@ -10,8 +15,8 @@ rsyslog:
     #############################################################
 
     remote_hosts:
-      <REMOTE>:    # Fully-qualified domain name or IP of remot log-collector (e.g., 'loghost-tcp.myhost.com')
+      <REMOTE>:    # Fully-qualified domain name or IP of remote log-collector (e.g., 'loghost-tcp.myhost.com')
         protocol:  # Either of 'tcp' or 'udp'
-        port: 514  # The Port that the remote syslog serve is listening for events on
+        port: 514  # The Port that the remote syslog server is listening for events on
         encrypted: # Either of 'true' or 'false' (only 'false' currently supported)
         relp:      # Either of 'true' or 'false' (only 'false' currently supported)

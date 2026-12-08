@@ -6,7 +6,7 @@
 {%- set sls_package_install = tplroot ~ '.package.install' %}
 {%- from tplroot ~ "/map.jinja" import mapdata as rsyslog with context %}
 {%- from tplroot ~ "/libtofs.jinja" import files_switch with context %}
-{%- set loghost_dict = salt.pillar.get('rsyslog:lookup:remote_hosts', {}) %}
+{%- set loghost_dict = rsyslog.get('remote_hosts', {}) %}
 
 include:
   - {{ sls_package_install }}
@@ -23,7 +23,7 @@ No Remote syslog defined:
 {%- else %}
   {%- for loghost, values in loghost_dict.items() %}
     {%- if values.encrypted or values.relp %}
-Bad sub-option:
+Bad sub-option {{ loghost }}:
   test.fail_without_changes:
     - comment: |
         ----------------------------------------
@@ -35,7 +35,7 @@ Bad sub-option:
     {%- elif values.protocol == 'udp' or values.protocol == 'tcp' %}
 file-{{ loghost }}:
   file.managed:
-    - name: '/etc/rsyslog.d/{{ loghost }}.conf'
+    - name: '{{ rsyslog.config_dir }}/{{ loghost }}.conf'
     - contents: |-
         *.* action(type="omfwd"
               queue.type="linkedlist"

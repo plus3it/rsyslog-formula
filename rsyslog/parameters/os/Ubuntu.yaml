@@ -14,5 +14,4 @@
 values:
   pkg:
     name: rsyslog-ubuntu
-  config: /etc/rsyslog.d/custom-ubuntu.conf
 ...
